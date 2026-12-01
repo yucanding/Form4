@@ -515,7 +515,7 @@ def run():
         # Telegram 推送
         if message_queue:
             final_text = "<b>🔔内部人士买入警报</b>\n\n"
-            final_text += ("\n\n" + "-" * 20 + "\n\n").join(message_queue)
+            final_text += "\n\n".join(message_queue)
             final_text += "\n\n#InsiderTrading #Form4"
             send_tg_message(final_text)
         else:
