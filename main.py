@@ -19,7 +19,7 @@ SEC_HEADERS = {
 }
 
 FEED_URL = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=4&count=100&output=atom"
-BUY_THRESHOLD = 1000000
+BUY_THRESHOLD = 2000000
 PRICE_FLOOR = 10
 MKT_CAP_FLOOR = 1_000_000_000
 STATE_FILE = "processed_ids.txt"
@@ -407,7 +407,7 @@ def parse_and_aggregate_buys(xml_url, pub_time_raw):
 
         if shares_before > 0:
             pos_change_pct = (total_shares / shares_before) * 100
-            if pos_change_pct < 3 and total_value < 10000000:
+            if pos_change_pct < 5 and total_value < 10000000:
                 return None
             pos_change_str = f"+{pos_change_pct:.2f}%"
         elif shares_before == 0 and total_value > 50000000:
